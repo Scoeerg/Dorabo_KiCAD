@@ -1,0 +1,1587 @@
+# One entry per series. scripts/generate.py turns each into footprints and symbols.
+#
+# The key is the part name without its pole count: DB125A-3.81 gives
+# DB125A-3.81-04P, and DB103-5.0-S (a screw-head variant) gives DB103-5.0-04P-S.
+#
+# All lengths in mm, in KiCad footprint coordinates: X to the right, Y down,
+# seen from the component side. Pad 1 is the origin.
+#
+#   datasheet  PDF the numbers were taken from
+#   summary    goes into descriptions, after the part name
+#   pitch      spacing between poles
+#   poles      [first, last] pole count listed in the datasheet
+#   hole       recommended PCB hole diameter
+#   pad        copper pad diameter (optional; worked out from the hole and the
+#              distance to the neighbours if left out)
+#   pins       position of each pin of the first pole; the pattern repeats
+#              every pitch
+#   numbering  "pole" when all pins of a pole are one terminal and share a pad
+#              number; left out when every pin is a terminal of its own (pads
+#              are then numbered one "pins" entry after the other)
+#   body       distance from pad 1 to the left, back and front edge, and from
+#              the first pin of the last pole to the right edge
+#   model      3D model placement as KiCad stores it: rotation in degrees and
+#              offset in mm. The offset is one value, or "offset" plus
+#              "offset_per_pole" times the pole count, or a table "offsets"
+#              by pole count. "skip" lists pole counts whose vendor model is
+#              wrong and is not used.
+#
+# pins, body and model come from scripts/propose.py, which measures the 3D
+# models; scripts/check_models.py checks them against every model. Lines
+# marked NOTE are things to verify by hand.
+
+DB102-5.0:
+  datasheet: docs/DB102/DB102-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 15A, 28-14AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.5
+  pins:
+    - [0, 0]
+  body: {left: 2.5, right: 3.07, back: 6.5, front: 6}
+  model:
+    rotate: [180, -45, 90]
+    offset: [-10.0, -2.557, 9.057]
+    offset_per_pole: [5.0, 0.0, 0.0]
+
+DB103-5.0-P:
+  datasheet: docs/DB103/DB103-5.0-XXP-C-P.pdf
+  summary: PCB terminal block, 300V 16A, 24-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.5
+  pins:
+    - [0, 0]
+  body: {left: 2.5, right: 3.1, back: 8.702, front: 5.928}
+  model:
+    rotate: [-45, 0, 0]
+    offset: [-12.5, -8.424, 5.062]
+    offset_per_pole: [5.0, 0.0, 0.0]
+
+DB103-5.0-S:
+  datasheet: docs/DB103/DB103-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 16A, 24-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.5
+  pins:
+    - [0, 0]
+  body: {left: 2.5, right: 3.1, back: 8.702, front: 5.928}
+  model:
+    rotate: [-45, 0, 0]
+    offset: [-12.5, -8.424, 5.062]
+    offset_per_pole: [5.0, 0.0, 0.0]
+
+DB103-5.08:
+  datasheet: docs/DB103/DB103-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 16A, 24-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.5
+  pins:
+    - [0, 0]
+  body: {left: 2.54, right: 3.14, back: 8.702, front: 5.927}
+  model:
+    rotate: [-45, 0, 0]
+    offset: [-12.58, -8.424, 5.062]
+    offset_per_pole: [5.08, 0.0, 0.0]
+
+DB103R-5.0-S:
+  datasheet: docs/DB103/DB103R-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 16A, 24-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.5
+  pins:
+    - [0, 0]
+  body: {left: 2.5, right: 3.1, back: 9.82, front: 3.48}
+  model:
+    rotate: [-90, 0, 0]
+    offset: [-12.5, -3.48, 0.097]
+    offset_per_pole: [5.0, 0.0, 0.0]
+
+DB105R-5.0:
+  datasheet: docs/DB105/DB105R-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 26-12AWG
+  pitch: 5
+  poles: [1, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+    - [0, -5]
+  numbering: pole
+  body: {left: 2.85, right: 4.65, back: 10.25, front: 9.25}
+  model:
+    rotate: [90, 90, 0]
+    offset: [-2.85, 10.25, 0.0]
+  # NOTE: 2 pins per pole 5.0 apart
+
+DB105R-7.5:
+  datasheet: docs/DB105/DB105R-7.5-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 26-12AWG
+  pitch: 7.5
+  poles: [2, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+    - [0, -5]
+  numbering: pole
+  body: {left: 2.85, right: 4.65, back: 10.25, front: 9.25}
+  model:
+    rotate: [90, 90, 0]
+    offset: [-2.85, 10.25, 0.0]
+  # NOTE: 2 pins per pole 5.0 apart
+
+DB105V-5.0:
+  datasheet: docs/DB105/DB105V-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 26-12AWG
+  pitch: 5
+  poles: [1, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+    - [0, -5]
+  numbering: pole
+  body: {left: 2.85, right: 4.65, back: 9.25, front: 9.25}
+  model:
+    rotate: [180, 0, -90]
+    offset: [-2.85, -9.25, 0.0]
+  # NOTE: 2 pins per pole 5.0 apart
+
+DB105V-7.5:
+  datasheet: docs/DB105/DB105V-7.5-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 26-12AWG
+  pitch: 7.5
+  poles: [2, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+    - [0, -5]
+  numbering: pole
+  body: {left: 2.85, right: 4.65, back: 9.25, front: 9.25}
+  model:
+    rotate: [180, 0, -90]
+    offset: [-2.85, -9.25, 0.0]
+  # NOTE: 2 pins per pole 5.0 apart
+
+DB116A-10.16:
+  datasheet: docs/DB116/DB116A-10.16-XXP-C-P.pdf
+  summary: PCB terminal block, 600V 65A, 20-6AWG
+  pitch: 10.16
+  poles: [2, 24]
+  hole: 2
+  pins:
+    - [0, 0]
+    - [0, -10.16]
+  numbering: pole
+  body: {left: 5.08, right: 5.675, back: 11.86, front: 6.54}
+  model:
+    rotate: [-90, 0, -90]
+    offset: [-128.984, -157.148, -1359.035]
+  # NOTE: 2 pins per pole 10.16 apart
+
+DB116A-12.7:
+  datasheet: docs/DB116/DB116A-12.7-XXP-C-P.pdf
+  summary: PCB terminal block, 600V 65A, 20-6AWG
+  pitch: 12.7
+  poles: [2, 24]
+  hole: 2
+  pins:
+    - [0, 0]
+    - [0, -10.16]
+  numbering: pole
+  body: {left: 6.35, right: 7.35, back: 13.76, front: 11.34}
+  model:
+    rotate: [180, 0, -90]
+    offset: [12.7, 2.36, 0.0]
+  # NOTE: 2 pins per pole 10.16 apart
+
+DB116B-10.16:
+  datasheet: docs/DB116/DB116B-10.16-XXP-C-P.pdf
+  summary: PCB terminal block, 600V 65A, 20-6AWG
+  pitch: 10.16
+  poles: [2, 24]
+  hole: 2
+  pins:
+    - [0, 0]
+    - [5.08, 0]
+    - [0, -10.16]
+    - [5.08, -10.16]
+  numbering: pole
+  body: {left: 2.54, right: 8.215, back: 11.86, front: 6.54}
+  model:
+    rotate: [-90, 0, -90]
+    offset: [-126.444, -157.148, -1359.035]
+  # NOTE: 4 pins per pole 5.08 x 10.16
+
+DB116B-12.7:
+  datasheet: docs/DB116/DB116B-12.7-XXP-C-P.pdf
+  summary: PCB terminal block, 600V 65A, 20-6AWG
+  pitch: 12.7
+  poles: [2, 24]
+  hole: 2
+  pins:
+    - [0, 0]
+    - [5.08, 0]
+    - [0, -10.16]
+    - [5.08, -10.16]
+  numbering: pole
+  body: {left: 3.81, right: 9.89, back: 13.76, front: 11.34}
+  model:
+    rotate: [180, 0, -90]
+    offset: [15.24, 2.36, 0.0]
+  # NOTE: 4 pins per pole 5.08 x 10.16
+
+DB123-5.08:
+  datasheet: docs/DB123/DB123-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 28-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.5
+  pins:
+    - [0, 0]
+  body: {left: 3.11, right: 2.84, back: 4.75, front: 4.75}
+  model:
+    rotate: [180, 0, -90]
+    offset: [-10.16, -4.75, 0.0]
+    offset_per_pole: [5.08, 0.0, 0.0]
+
+DB124-3.81:
+  datasheet: docs/DB124/DB124-3.81-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 10A, 26-16AWG
+  pitch: 3.81
+  poles: [2, 24]
+  hole: 1.3
+  pins:
+    - [0, 0]
+  body: {left: 1.905, right: 2.455, back: 3.8, front: 3.6}
+  model:
+    rotate: [180, 0, -90]
+    offsets:
+      2: [3.81, -0.05, 0.0]
+      3: [3.81, -0.05, 0.0]
+      4: [3.81, -0.05, 0.0]
+      5: [3.81, -0.05, 0.0]
+      6: [3.81, -0.05, 0.0]
+      7: [3.81, -0.05, 0.0]
+      8: [11.43, -0.05, 0.0]
+      9: [3.81, -0.05, 0.0]
+      10: [19.05, -0.05, 0.0]
+      11: [11.43, -0.05, 0.0]
+      12: [3.81, -0.05, 0.0]
+      13: [19.05, -0.05, 0.0]
+      14: [11.43, -0.05, 0.0]
+      15: [3.81, -0.05, 0.0]
+      16: [19.05, -0.05, 0.0]
+
+DB124R-3.81:
+  datasheet: docs/DB124/DB124R-3.81-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 10A, 26-16AWG
+  pitch: 3.81
+  poles: [2, 24]
+  hole: 1.3
+  pins:
+    - [0, 0]
+  body: {left: 2.455, right: 1.905, back: 0.25, front: 9.55}
+  model:
+    rotate: [90, -90, 0]
+    offsets:
+      2: [0.0, -0.35, 3.85]
+      3: [3.81, -0.35, 3.85]
+      4: [7.62, -0.35, 3.85]
+      5: [3.81, -0.35, 3.85]
+      6: [15.24, -0.35, 3.85]
+      7: [3.81, -0.35, 3.85]
+      8: [15.24, -0.35, 3.85]
+      9: [26.67, -0.35, 3.85]
+      10: [15.24, -0.35, 3.85]
+      11: [26.67, -0.35, 3.85]
+      12: [38.1, -0.35, 3.85]
+      13: [26.67, -0.35, 3.85]
+      14: [38.1, -0.35, 3.85]
+      15: [49.53, -0.35, 3.85]
+      16: [38.1, -0.35, 3.85]
+  # NOTE: ASSUMED ratings from DB124-3.81 (hole 1.30 read from its own drawing)
+  # NOTE: body left varies 1.91..2.46 across pole counts
+
+DB125-2.54-S:
+  datasheet: docs/DB125/DB125-2.54-XXP-C-S.pdf
+  summary: PCB terminal block, 150V 7A, 26-18AWG
+  pitch: 2.54
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+  body: {left: 1.51, right: 1.51, back: 3.1, front: 3.2}
+  model:
+    rotate: [-90, 0, -90]
+    offset: [10.16, -3.24, -0.05]
+
+DB125-3.5-S:
+  datasheet: docs/DB125/DB125-3.5-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 10A, 28-16AWG
+  pitch: 3.5
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+  body: {left: 1.75, right: 2.17, back: 3.5, front: 3.9}
+  model:
+    rotate: [180, 0, -90]
+    offset: [-7.207, -3.85, 0.0]
+    offset_per_pole: [3.5, 0.0, 0.0]
+
+DB125-3.81-S:
+  datasheet: docs/DB125/DB125-3.81-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 10A, 28-16AWG
+  pitch: 3.81
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+  body: {left: 1.905, right: 2.325, back: 3.5, front: 3.9}
+  model:
+    rotate: [180, 0, -90]
+    offset: [-7.517, -3.85, 0.0]
+    offset_per_pole: [3.81, 0.0, 0.0]
+
+DB125-5.08:
+  datasheet: docs/DB125/DB125-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.5
+  pins:
+    - [0, 0]
+  body: {left: 3.11, right: 2.54, back: 4.5, front: 4.5}
+  model:
+    rotate: [180, 0, 90]
+    offset: [0.0, 0.0, 0.0]
+
+DB125A-3.5:
+  datasheet: docs/DB125/DB125A-3.5-XXP-C-S.pdf
+  summary: two-level PCB terminal block, 300V 10A, 28-16AWG
+  pitch: 3.5
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+    - [-1.75, -11.43]
+  body: {left: 3.9, right: 1.75, back: 12.7, front: 3.5}
+  model:
+    rotate: [180, 0, -90]
+    offset: [1.75, 12.7, 0.0]
+  # NOTE: two-level
+
+DB125A-3.81:
+  datasheet: docs/DB125/DB125A-3.81-XXP-C-S.pdf
+  summary: two-level PCB terminal block, 300V 10A, 28-16AWG
+  pitch: 3.81
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+    - [-1.905, -11.43]
+  body: {left: 4.21, right: 1.905, back: 12.7, front: 3.501}
+  model:
+    rotate: [180, 0, -90]
+    offset: [1.905, 12.7, 0.0]
+  # NOTE: two-level
+
+DB125B-3.5:
+  datasheet: docs/DB125/DB125B-3.5-XXP-C-S.pdf
+  summary: two-level PCB terminal block, 300V 10A, 28-16AWG
+  pitch: 3.5
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+    - [1.75, -11.43]
+  body: {left: 2.17, right: 3.9, back: 12.7, front: 3.5}
+  model:
+    rotate: [180, 0, -90]
+    offset: [5.25, 12.7, 0.0]
+  # NOTE: two-level
+
+DB125B-3.81:
+  datasheet: docs/DB125/DB125B-3.81-XXP-C-S.pdf
+  summary: two-level PCB terminal block, 300V 10A, 28-16AWG
+  pitch: 3.81
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+    - [1.905, -11.43]
+  body: {left: 2.325, right: 4.21, back: 12.7, front: 3.501}
+  model:
+    rotate: [180, 0, -90]
+    offset: [5.715, 12.7, 0.0]
+  # NOTE: two-level
+
+DB125H-3.5:
+  datasheet: docs/DB125/DB125H-3.5-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 10A, 28-16AWG
+  pitch: 3.5
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+  body: {left: 2.15, right: 2.15, back: 1.27, front: 8.23}
+  model:
+    rotate: [180, 0, -90]
+    offset: [3.5, 1.27, 0.0]
+
+DB125H-3.81:
+  datasheet: docs/DB125/DB125H-3.81-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 10A, 28-16AWG
+  pitch: 3.81
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+  body: {left: 2.305, right: 2.305, back: 1.27, front: 8.23}
+  model:
+    rotate: [180, 0, -90]
+    offset: [3.81, 1.27, 0.0]
+
+DB126-7.5:
+  datasheet: docs/DB126/DB126-7.5-2P-C-P.pdf
+  summary: PCB terminal block, 300V 8A, 26-14AWG
+  pitch: 7.5
+  poles: [2, 3]
+  hole: 1.4
+  pins:
+    - [0, 0]
+  body: {left: 2.5, right: 2.5, back: 4.2, front: 3.6}
+  model:
+    rotate: [0, 0, 90]
+    offset: [-2.5, 4.2, 10.2]
+
+DB126R-5.0-P:
+  datasheet: docs/DB126/DB126R-5.0-XXP-C-P.pdf
+  summary: PCB terminal block, 300V 8A, 26-14AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+  body: {left: 2.5, right: 3.03, back: 1.15, front: 9.05}
+  model:
+    rotate: [-90, 90, 0]
+    offset: [-2.5, -9.05, 0.0]
+    offset_per_pole: [5.0, 0.0, 0.0]
+
+DB126V-5.0-P:
+  datasheet: docs/DB126/DB126V-5.0-XXP-C-P.pdf
+  summary: PCB terminal block, 300V 8A, 26-14AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+  body: {left: 3.03, right: 2.5, back: 4, front: 3.8}
+  model:
+    rotate: [0, 0, 90]
+    offset: [-2.5, 4.0, 10.2]
+
+DB127L-5.08-S:
+  datasheet: docs/DB127/DB127L-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 12A, 26-14AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+  body: {left: 3.14, right: 2.54, back: 6.659, front: 4.843}
+  model:
+    rotate: [180, -45, -90]
+    offset: [5.08, -3.562, 1.215]
+
+DB127R-5.0:
+  datasheet: docs/DB127/DB127R-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 12A, 26-14AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+  body: {left: 3.08, right: 2.5, back: 0.3, front: 10.4}
+  model:
+    rotate: [-90, 0, 180]
+    offset: [-2.0, 3.5, 0.0]
+    offset_per_pole: [5.0, 0.0, 0.0]
+  # NOTE: ASSUMED from DB127R-5.08, page is rotated; verify
+
+DB127R-5.08:
+  datasheet: docs/DB127/DB127R-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 12A, 26-14AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+  body: {left: 2.54, right: 3.13, back: 0.3, front: 10.4}
+  model:
+    rotate: [-90, 0, 180]
+    offset: [7.93, 3.5, 0.0]
+    offset_per_pole: [5.08, 0.0, 0.0]
+
+DB127S-3.5:
+  datasheet: docs/DB127/DB127S-3.5-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 10A, 26-16AWG
+  pitch: 3.5
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+  body: {left: 2, right: 2, back: 4.3, front: 5.7}
+  model:
+    rotate: [180, 0, -90]
+    offset: [-12.25, -5.7, 0.0]
+    offset_per_pole: [3.5, 0.0, 0.0]
+
+DB127S-3.81:
+  datasheet: docs/DB127/DB127S-3.81-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 10A, 26-16AWG
+  pitch: 3.81
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+  body: {left: 1.905, right: 1.905, back: 4.3, front: 5.7}
+  model:
+    rotate: [180, 0, -90]
+    offset: [-9.525, -5.7, 0.0]
+
+DB127S-5.0:
+  datasheet: docs/DB127/DB127S-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 12A, 26-14AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+  body: {left: 3, right: 3, back: 6, front: 6}
+  model:
+    rotate: [180, 0, 90]
+    offset: [12.5, 0.0, 0.0]
+
+DB127S-5.08:
+  datasheet: docs/DB127/DB127S-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 12A, 26-14AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+  body: {left: 3.04, right: 3.04, back: 6, front: 6}
+  model:
+    rotate: [180, 0, 90]
+    offset: [-17.78, 0.0, 0.0]
+    offset_per_pole: [5.08, 0.0, 0.0]
+
+DB127V-5.0-S:
+  datasheet: docs/DB127/DB127V-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 12A, 26-14AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+  body: {left: 2.5, right: 3.08, back: 4, front: 4.1}
+  model:
+    rotate: [180, 0, 0]
+    offset: [-3.0, 4.0, -3.9]
+
+DB127V-5.08:
+  datasheet: docs/DB127/DB127V-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 12A, 26-14AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+  body: {left: 3.12, right: 2.54, back: 4, front: 4.1}
+  model:
+    rotate: [180, 0, 0]
+    offset: [-13.0, 4.0, -3.9]
+
+DB127Y-5.0-S:
+  datasheet: docs/DB127/DB127Y-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 12A, 26-14AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+  body: {left: 2.5, right: 3.08, back: 4, front: 4.1}
+  model:
+    rotate: [180, 0, 0]
+    offset: [-3.0, 4.0, -3.9]
+
+DB128A-5.0:
+  datasheet: docs/DB128/DB128A-5.0-XXP-C-S.pdf
+  summary: two-level PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+    - [-2.54, -15.24]
+  body: {left: 5.62, right: 3.03, back: 16.64, front: 5.06}
+  model:
+    rotate: [-90, 0, 0]
+    offset: [4.995, 21.65, 22.6]
+  # NOTE: two-level
+
+DB128A-5.08:
+  datasheet: docs/DB128/DB128A-5.08-XXP-C-S.pdf
+  summary: two-level PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+    - [-2.54, -15.24]
+  body: {left: 5.66, right: 3.11, back: 16.64, front: 5.06}
+  model:
+    rotate: [-90, 0, 0]
+    offset: [4.995, 21.65, 22.6]
+  # NOTE: two-level
+
+DB128B-5.0:
+  datasheet: docs/DB128/DB128B-5.0-XXP-C-S.pdf
+  summary: two-level PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+    - [2.46, -15.24]
+  body: {left: 2.54, right: 5.54, back: 16.64, front: 5.06}
+  model:
+    rotate: [-90, 0, 0]
+    offset: [9.995, 21.65, 22.6]
+  # NOTE: two-level
+
+DB128B-5.08:
+  datasheet: docs/DB128/DB128B-5.08-XXP-C-S.pdf
+  summary: two-level PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+    - [2.54, -15.24]
+  body: {left: 2.54, right: 5.66, back: 16.64, front: 5.06}
+  model:
+    rotate: [-90, 0, 0]
+    offset: [10.075, 21.65, 22.6]
+  # NOTE: two-level
+
+DB128H-5.0:
+  datasheet: docs/DB128/DB128H-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 3.08, right: 3.08, back: 1.4, front: 11.3}
+  model:
+    rotate: [-90, 0, 0]
+    offset: [7.535, 6.41, 22.6]
+
+DB128H-5.08:
+  datasheet: docs/DB128/DB128H-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 3.12, right: 3.12, back: 1.4, front: 11.3}
+  model:
+    rotate: [-90, 0, 0]
+    offset: [7.535, 6.41, 22.6]
+
+DB128L-5.0:
+  datasheet: docs/DB128/DB128L-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 2.54, right: 3.07, back: 5, front: 5.1}
+  model:
+    rotate: [90, 0, 0]
+    offset: [-19.809, -0.1, 14.0]
+    offset_per_pole: [5.0, 0.0, 0.0]
+
+DB128L-5.08:
+  datasheet: docs/DB128/DB128L-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 2.54, right: 3.11, back: 5, front: 5.1}
+  model:
+    rotate: [90, 0, 0]
+    offset: [-19.889, -0.1, 14.0]
+    offset_per_pole: [5.08, 0.0, 0.0]
+  # NOTE: ASSUMED from DB128L-5.0, page is rotated; verify
+
+DB128R-5.0:
+  datasheet: docs/DB128/DB128R-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 2.5, right: 3.07, back: 0.4, front: 14.6}
+  model:
+    rotate: [90, -90, 0]
+    offset: [-1.93, 2.9, 10.2]
+    offset_per_pole: [5.0, 0.0, 0.0]
+
+DB128R-5.08-S:
+  datasheet: docs/DB128/DB128R-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 2.54, right: 3.11, back: 0.4, front: 14.6}
+  model:
+    rotate: [90, -90, 0]
+    offset: [-2.01, 2.9, 10.2]
+    offset_per_pole: [5.08, 0.0, 0.0]
+    skip: [3]   # vendor model does not match its name
+  # NOTE: the 3-pole model's pins do not repeat once per pole
+
+DB128T-5.0:
+  datasheet: docs/DB128/DB128T-5.0-XXP-C-P.pdf
+  summary: PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 2.5, right: 2.5, back: 4.7, front: 6.6}
+  model:
+    rotate: [180, 0, -90]
+    offset: [-17.5, 4.7, 0.0]
+    offset_per_pole: [5.0, 0.0, 0.0]
+
+DB128V-5.0-S:
+  datasheet: docs/DB128/DB128V-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 3.07, right: 2.5, back: 5, front: 5.2}
+  model:
+    rotate: [180, 0, -90]
+    offset: [-3.07, -5.2, -3.5]
+
+DB128V-5.08-S:
+  datasheet: docs/DB128/DB128V-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 3.11, right: 2.54, back: 5, front: 5.2}
+  model:
+    rotate: [180, 0, -90]
+    offset: [-3.07, -5.2, -3.5]
+
+DB128V-7.5-S:
+  datasheet: docs/DB128/DB128V-7.5-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 7.5
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 4.32, right: 3.75, back: 5, front: 5.2}
+  model:
+    rotate: [180, 0, -90]
+    offset: [-13.07, -5.2, -3.5]
+
+DB128V-7.62:
+  datasheet: docs/DB128/DB128V-7.62-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 16A, 22-12AWG
+  pitch: 7.62
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 4.38, right: 3.81, back: 5, front: 5.2}
+  model:
+    rotate: [180, 0, -90]
+    offset: [-3.07, -5.2, -3.5]
+
+DB129R-5.0:
+  datasheet: docs/DB129/DB129R-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.7
+  pins:
+    - [0, 0]
+  body: {left: 3.15, right: 3.15, back: 0.6, front: 17.5}
+  model:
+    rotate: [-90, 90, 0]
+    offset: [-72.54, -8.35, -18.253]
+    offset_per_pole: [5.0, 0.0, 0.0]
+
+DB129R-5.08:
+  datasheet: docs/DB129/DB129R-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.7
+  pins:
+    - [0, 0]
+  body: {left: 3.19, right: 3.19, back: 0.6, front: 17.5}
+  model:
+    rotate: [-90, 90, 0]
+    offset: [-72.58, -8.35, -18.253]
+    offset_per_pole: [5.08, 0.0, 0.0]
+
+DB129R-7.5:
+  datasheet: docs/DB129/DB129R-7.5-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 7.5
+  poles: [2, 24]
+  hole: 1.7
+  pins:
+    - [0, 0]
+  body: {left: 4.45, right: 3.75, back: 0.6, front: 17.5}
+  model:
+    rotate: [-90, 90, 0]
+    offset: [-67.5, -8.35, -18.253]
+
+DB129R-7.62:
+  datasheet: docs/DB129/DB129R-7.62-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 7.62
+  poles: [2, 24]
+  hole: 1.7
+  pins:
+    - [0, 0]
+  body: {left: 4.51, right: 3.81, back: 0.6, front: 17.5}
+  model:
+    rotate: [-90, 90, 0]
+    offset: [-75.12, -8.35, -18.253]
+    offset_per_pole: [7.62, 0.0, 0.0]
+
+DB129RG-5.08:
+  datasheet: docs/DB129/DB129RG-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.7
+  pins:
+    - [0, 0]
+  body: {left: 3.19, right: 3.19, back: 2, front: 17.5}
+  model:
+    rotate: [-90, 90, 0]
+    offset: [-72.58, -8.35, -18.253]
+    offset_per_pole: [5.08, 0.0, 0.0]
+
+DB129S-5.08:
+  datasheet: docs/DB129/DB129S-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 24-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.8
+  pins:
+    - [0, 0]
+  body: {left: 3.11, right: 3.11, back: 5.4, front: 8.85}
+  model:
+    rotate: [180, 0, -90]
+    offset: [5.08, 5.4, 0.0]
+  # NOTE: CONFLICT: table says 1.80, PCB layout drawing says 1.60; pin 1.0x1.0
+
+DB129V-5.0:
+  datasheet: docs/DB129/DB129V-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.7
+  pins:
+    - [0, 0]
+  body: {left: 3.15, right: 3.15, back: 5.6, front: 5}
+  model:
+    rotate: [0, 0, 90]
+    offset: [67.5, 23.853, 8.95]
+
+DB129V-5.08:
+  datasheet: docs/DB129/DB129V-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.7
+  pins:
+    - [0, 0]
+  body: {left: 3.19, right: 3.19, back: 5.6, front: 5}
+  model:
+    rotate: [0, 0, 90]
+    offset: [67.5, 23.853, 8.95]
+
+DB129V-7.5:
+  datasheet: docs/DB129/DB129V-7.5-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 7.5
+  poles: [2, 24]
+  hole: 1.7
+  pins:
+    - [0, 0]
+  body: {left: 3.75, right: 4.45, back: 5.6, front: 5}
+  model:
+    rotate: [0, 0, 90]
+    offset: [67.5, 23.853, 8.95]
+
+DB129V-7.62:
+  datasheet: docs/DB129/DB129V-7.62-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 7.62
+  poles: [2, 24]
+  hole: 1.7
+  pins:
+    - [0, 0]
+  body: {left: 3.81, right: 4.51, back: 5.6, front: 5}
+  model:
+    rotate: [0, 0, 90]
+    offset: [67.5, 23.853, 8.95]
+
+DB129VG-5.0:
+  datasheet: docs/DB129/DB129VG-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.7
+  pins:
+    - [0, 0]
+  body: {left: 3.15, right: 3.15, back: 5.6, front: 5}
+  model:
+    rotate: [0, 0, 90]
+    offset: [67.5, 23.853, 10.35]
+  # NOTE: ASSUMED from DB129VG-5.08; no datasheet in docs (two conflicting copies are still unfiled)
+
+DB129VG-5.08:
+  datasheet: docs/DB129/DB129VG-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.7
+  pins:
+    - [0, 0]
+  body: {left: 3.19, right: 3.19, back: 5.6, front: 5}
+  model:
+    rotate: [0, 0, 90]
+    offset: [67.5, 23.853, 10.35]
+
+DB130R-5.0:
+  datasheet: docs/DB130/DB130R-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.8
+  pins:
+    - [0, 0]
+  body: {left: 3.05, right: 3.05, back: 0.6, front: 17.4}
+  model:
+    rotate: [90, -90, 0]
+    offset: [-10.0, 0.6, 11.2]
+    offset_per_pole: [5.0, 0.0, 0.0]
+  # NOTE: ASSUMED from DB130R-5.08, datasheet has another template; verify
+
+DB130R-5.08:
+  datasheet: docs/DB130/DB130R-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.8
+  pins:
+    - [0, 0]
+  body: {left: 3.09, right: 3.09, back: 0.6, front: 17.4}
+  model:
+    rotate: [90, -90, 0]
+    offset: [-10.16, 0.6, 11.2]
+    offset_per_pole: [5.08, 0.0, 0.0]
+
+DB130R-7.62:
+  datasheet: docs/DB130/DB130R-7.62-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 7.62
+  poles: [2, 24]
+  hole: 1.8
+  pins:
+    - [0, 0]
+  body: {left: 3.81, right: 4.36, back: 0.6, front: 17.4}
+  model:
+    rotate: [90, -90, 0]
+    offset: [-15.24, 0.6, 11.2]
+    offset_per_pole: [7.62, 0.0, 0.0]
+
+DB130V-5.0:
+  datasheet: docs/DB130/DB130V-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.8
+  pins:
+    - [0, 0]
+  body: {left: 3.05, right: 3.05, back: 5.5, front: 5.7}
+  model:
+    rotate: [180, 0, 90]
+    offset: [-10.0, 5.5, 0.0]
+    offset_per_pole: [5.0, 0.0, 0.0]
+  # NOTE: ASSUMED from DB130V-5.08; no datasheet in docs
+
+DB130V-5.08:
+  datasheet: docs/DB130/DB130V-5.08-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 5.08
+  poles: [2, 24]
+  hole: 1.8
+  pins:
+    - [0, 0]
+  body: {left: 3.09, right: 3.09, back: 5.7, front: 5.5}
+  model:
+    rotate: [180, 0, -90]
+    offset: [5.08, -5.5, 0.0]
+    skip: [16]   # vendor model does not match its name
+  # NOTE: the 16-pole model's pins were not found
+
+DB130V-7.62:
+  datasheet: docs/DB130/DB130V-7.62-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 22-12AWG
+  pitch: 7.62
+  poles: [2, 24]
+  hole: 1.8
+  pins:
+    - [0, 0]
+  body: {left: 4.36, right: 3.81, back: 5.7, front: 5.5}
+  model:
+    rotate: [180, 0, -90]
+    offset: [7.62, -5.5, 0.0]
+
+DB135-10.16:
+  datasheet: docs/DB135/DB135-10.16-XXP-C-P.pdf
+  summary: PCB terminal block, 300V 52A, 20-6AWG
+  pitch: 10.16
+  poles: [2, 24]
+  hole: 2.4
+  pins:
+    - [0, 0]
+    - [0, -10.16]
+  numbering: pole
+  body: {left: 6.66, right: 4.23, back: 12.46, front: 6.24}
+  model:
+    rotate: [-90, 0, -90]
+    offset: [-5.93, -6.24, 0.0]
+  # NOTE: 2 pins per pole 10.16 apart
+
+DB136-10.16:
+  datasheet: docs/DB136/DB136-10.16-XXP-C-P.pdf
+  summary: PCB terminal block, 300V 65A, 20-6AWG
+  pitch: 10.16
+  poles: [2, 24]
+  hole: 2
+  pins:
+    - [0, 0]
+    - [0, -10.16]
+  numbering: pole
+  body: {left: 5.86, right: 5.08, back: 12.36, front: 5.14}
+  model:
+    rotate: [-90, 0, -90]
+    offset: [-137.598, -346.628, -7.752]
+  # NOTE: 2 pins per pole 10.16 apart
+
+DB136H-10.16:
+  datasheet: docs/DB136/DB136H-10.16-XXP-C-P.pdf
+  summary: PCB terminal block, 300V 65A, 20-6AWG
+  pitch: 10.16
+  poles: [2, 24]
+  hole: 2
+  pins:
+    - [0, 0]
+    - [0, -11.36]
+  numbering: pole
+  body: {left: 5.86, right: 5.08, back: 13.56, front: 7.44}
+  model:
+    rotate: [-90, 0, -90]
+    offset: [21.745, -316.284, -1062.472]
+  # NOTE: 2 pins per pole; ASSUMED ratings and hole from DB136-10.16; verify
+
+DB136H-12.7:
+  datasheet: docs/DB136/DB136H-12.7-XXP-C-P.pdf
+  summary: PCB terminal block, 300V 65A, 20-6AWG
+  pitch: 12.7
+  poles: [2, 24]
+  hole: 2
+  pins:
+    - [0, 0]
+    - [0, -11.36]
+  numbering: pole
+  body: {left: 5.86, right: 5.08, back: 13.56, front: 7.44}
+  model:
+    rotate: [-90, 0, -90]
+    offset: [21.745, -316.284, -1062.472]
+  # NOTE: 2 pins per pole; ASSUMED ratings and hole from DB136-10.16; verify
+
+DB137-15.0:
+  datasheet: docs/DB137/DB137-15.0-XXP-C-P.pdf
+  summary: PCB terminal block, 600V 115A, 20-2AWG
+  pitch: 15
+  poles: [2, 10]
+  hole: 2
+  pins:
+    - [0, 0]
+    - [3.8, 0]
+    - [0, -12.5]
+    - [3.8, -12.5]
+  numbering: pole
+  body: {left: 5.6, right: 9.4, back: 15.6, front: 15.4}
+  model:
+    rotate: [180, 0, -90]
+    offset: [16.9, 15.6, 0.0]
+  # NOTE: 4 pins per pole 3.8 x 12.5
+
+DB139-19.0:
+  datasheet: docs/DB139/DB139-19.0-XXP-C-P.pdf
+  summary: PCB terminal block, 600V 100A, 18-3AWG
+  pitch: 19
+  poles: [1, 16]
+  hole: 2
+  pins:
+    - [0, 0]
+    - [3.8, 0]
+    - [0, -12.5]
+    - [3.8, -12.5]
+  numbering: pole
+  body: {left: 7.6, right: 12.1, back: 15.6, front: 3.9}
+  model:
+    rotate: [180, 0, -90]
+    offset: [1.9, 15.6, 0.0]
+  # NOTE: 4 pins per pole 3.8 x 12.5; pole range not given
+
+DB166-5.0-P:
+  datasheet: docs/DB166/DB166-5.0-XXP-C-P.pdf
+  summary: PCB terminal block, 300V 15A, 22-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.5
+  pins:
+    - [0, 0]
+  body: {left: 3.35, right: 3.35, back: 3.5, front: 4.9}
+  model:
+    rotate: [180, 0, 0]
+    offset: [-5.0, -0.3, 7.9]
+  # NOTE: table says pitch 5.08, layout and name say 5.0
+
+DB300R-3.81:
+  datasheet: docs/DB300/DB300R-3.81-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 7A, 24-18AWG
+  pitch: 3.81
+  poles: [2, 24]
+  hole: 1.1
+  pins:
+    - [0, 0]
+  body: {left: 2.385, right: 2.385, back: 2.15, front: 6.15}
+  model:
+    rotate: [90, 0, 180]
+    offset: [3.81, -6.15, 3.9]
+  # NOTE: UNCERTAIN hole: drawing shows a diameter starting "1", could not read the rest; round pin 0.8
+
+DB300R-5.0-S:
+  datasheet: docs/DB300/DB300R-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 250V 16A, 22-14AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.4
+  pins:
+    - [0, 0]
+  body: {left: 2.5, right: 3.1, back: 3.4, front: 9.2}
+  model:
+    rotate: [180, -90, 0]
+    offset: [-2.5, 3.4, 9.0]
+    offset_per_pole: [5.0, 0.0, 0.0]
+  # NOTE: round pin 1.0
+
+DB300V-3.81:
+  datasheet: docs/DB300/DB300V-3.81-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 7A, 24-18AWG
+  pitch: 3.81
+  poles: [2, 24]
+  hole: 1.1
+  pins:
+    - [0, 0]
+  body: {left: 2.385, right: 2.385, back: 3.1, front: 3.9}
+  model:
+    rotate: [0, 0, 180]
+    offset: [3.81, 0.0, 8.3]
+  # NOTE: ASSUMED from DB300R-3.81, same uncertainty about the hole
+
+DB300V-5.0-S:
+  datasheet: docs/DB300/DB300V-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 250V 16A, 22-14AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.3
+  pins:
+    - [0, 0]
+  body: {left: 3.1, right: 2.5, back: 5, front: 4.1}
+  model:
+    rotate: [-90, 0, -90]
+    offset: [-2.5, -4.0, 0.0]
+  # NOTE: round pin 1.0
+
+DB300V-7.5:
+  datasheet: docs/DB300/DB300V-7.5-XXP-C-S.pdf
+  summary: PCB terminal block, 250V 16A, 22-14AWG
+  pitch: 7.5
+  poles: [2, 24]
+  hole: 1.3
+  pins:
+    - [0, 0]
+  body: {left: 4.45, right: 3.75, back: 5, front: 4}
+  model:
+    rotate: [180, 0, -90]
+    offset: [7.5, 5.0, 0.0]
+  # NOTE: round pin 1.0
+
+DB301R-3.5:
+  datasheet: docs/DB301/DB301R-3.5-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 7A, 24-18AWG
+  pitch: 3.5
+  poles: [2, 24]
+  hole: 1
+  pins:
+    - [0, 0]
+  body: {left: 2.25, right: 2.25, back: 2.2, front: 6.3}
+  model:
+    rotate: [90, -90, 0]
+    offset: [-5.25, 2.2, 3.5]
+    offset_per_pole: [3.5, 0.0, 0.0]
+  # NOTE: round pin 0.85
+
+DB301R-3.96-S:
+  datasheet: docs/DB301/DB301R-3.96-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 7A, 24-18AWG
+  pitch: 3.96
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+  body: {left: 2.38, right: 2.38, back: 2.2, front: 6.2}
+  model:
+    rotate: [90, -90, 0]
+    offset: [-7.92, 2.2, 3.5]
+    offset_per_pole: [3.96, 0.0, 0.0]
+    skip: [16]   # vendor model does not match its name
+  # NOTE: CONFLICT: table says 1.00, PCB layout drawing says 1.20; used the drawing
+  # NOTE: the 16-pole model's pins were not found
+
+DB301R-5.0-S:
+  datasheet: docs/DB301/DB301R-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 250V 16A, 22-14AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+  body: {left: 3.1, right: 3.1, back: 2.8, front: 7.2}
+  model:
+    rotate: [90, -90, 0]
+    offset: [-7.5, 2.8, 4.2]
+    offset_per_pole: [5.0, 0.0, 0.0]
+  # NOTE: round pin 1.0
+
+DB301S-5.0:
+  datasheet: docs/DB301/DB301S-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 10A, 24-16AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+  body: {left: 3.07, right: 2.5, back: 3.5, front: 7.4}
+  model:
+    rotate: [180, -45, 90]
+    offset: [-5.0, 3.5, 8.223]
+    offset_per_pole: [5.0, 0.0, 0.0]
+  # NOTE: wire range given as 0.2-1.5mm2
+
+DB301V-3.5-S:
+  datasheet: docs/DB301/DB301V-3.5-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 7A, 24-18AWG
+  pitch: 3.5
+  poles: [2, 24]
+  hole: 1
+  pins:
+    - [0, 0]
+  body: {left: 2.25, right: 2.25, back: 3.5, front: 3.4}
+  model:
+    rotate: [180, 0, -90]
+    offset: [1.75, 0.0, 0.0]
+  # NOTE: round pin 0.80
+
+DB301V-3.81-S:
+  datasheet: docs/DB301/DB301V-3.81-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 7A, 24-18AWG
+  pitch: 3.81
+  poles: [2, 24]
+  hole: 1
+  pins:
+    - [0, 0]
+  body: {left: 2.405, right: 2.405, back: 3.5, front: 3.4}
+  model:
+    rotate: [180, 0, -90]
+    offset: [1.905, 0.0, 0.0]
+  # NOTE: round pin 0.80
+
+DB301V-3.96-S:
+  datasheet: docs/DB301/DB301V-3.96-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 7A, 24-18AWG
+  pitch: 3.96
+  poles: [2, 24]
+  hole: 1
+  pins:
+    - [0, 0]
+  body: {left: 2.38, right: 2.38, back: 3.5, front: 3.3}
+  model:
+    rotate: [180, 0, -90]
+    offset: [3.96, 0.0, 0.0]
+  # NOTE: round pin 0.80
+
+DB301V-5.0-P:
+  datasheet: docs/DB301/DB301V-5.0-XXP-C-P.pdf
+  summary: PCB terminal block, 250V 16A, 22-14AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+  body: {left: 3.1, right: 3.1, back: 4.2, front: 3.5}
+  model:
+    rotate: [180, 0, -90]
+    offset: [2.5, 0.0, 0.0]
+  # NOTE: round pin 1.0
+
+DB301V-5.0-S:
+  datasheet: docs/DB301/DB301V-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 250V 16A, 22-14AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+  body: {left: 3.1, right: 3.1, back: 4.2, front: 3.5}
+  model:
+    rotate: [180, 0, -90]
+    offset: [2.5, 0.0, 0.0]
+  # NOTE: round pin 1.0
+
+DB302-5.0:
+  datasheet: docs/DB302/DB302-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 20A, 20-12AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.3
+  pins:
+    - [0, 0]
+  body: {left: 3.37, right: 2.5, back: 4.5, front: 4.5}
+  model:
+    rotate: [0, 0, 0]
+    offset: [332.234, -189.574, -107.459]
+    offset_per_pole: [5.0, 0.0, 0.0]
+
+DB311R-5.0:
+  datasheet: docs/DB311/DB311R-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 7A, 24-18AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1
+  pins:
+    - [0, 0]
+  body: {left: 2.9, right: 2.5, back: 2.15, front: 6}
+  model:
+    rotate: [90, -90, 0]
+    offset: [-10.0, 2.15, 3.5]
+    offset_per_pole: [5.0, 0.0, 0.0]
+  # NOTE: round pin 0.80
+
+DB311V-5.0:
+  datasheet: docs/DB311/DB311V-5.0-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 7A, 24-18AWG
+  pitch: 5
+  poles: [2, 24]
+  hole: 1
+  pins:
+    - [0, 0]
+  body: {left: 2.5, right: 2.9, back: 3.5, front: 3.3}
+  model:
+    rotate: [180, 0, -90]
+    offset: [5.0, 0.0, 0.0]
+  # NOTE: round pin 0.80
+
+DB332V-3.5:
+  datasheet: docs/DB332/DB332V-3.5-XXP-C.pdf
+  summary: pin header for pluggable terminal blocks, 300V 8A
+  pitch: 3.5
+  poles: [2, 24]
+  hole: 1.2
+  pins:
+    - [0, 0]
+  body: {left: 1.75, right: 1.75, back: 1.4, front: 1.4}
+  model:
+    rotate: [180, 0, 0]
+    offset: [0.0, 0.0, 1.0]
+  # NOTE: pin header for plugs, no wire clamp; table pitch says 5.0 (typo)
+
+DB332V-5.0:
+  datasheet: docs/DB332/DB332V-5.0-XXP-C.pdf
+  summary: pin header for pluggable terminal blocks, 300V 10A
+  pitch: 5
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 2.5, right: 2.5, back: 1.45, front: 1.45}
+  model:
+    rotate: [180, 0, 0]
+    offset: [0.0, 0.0, 1.1]
+  # NOTE: pin header for plugs, no wire clamp
+
+DB340R-3.81:
+  datasheet: docs/DB340/DB340R-3.81-XXP.pdf
+  summary: PCB terminal block, 300V 7A, 24-18AWG
+  pitch: 3.81
+  poles: [2, 24]
+  hole: 1.1
+  pins:
+    - [0, 0]
+  body: {left: 2.385, right: 2.385, back: 2.15, front: 6.15}
+  model:
+    rotate: [90, 0, 180]
+    offset: [3.81, -6.15, 3.9]
+  # NOTE: ASSUMED from DB300R-3.81, same uncertainty about the hole
+
+DB910-6.35:
+  datasheet: docs/DB910/DB910-6.35-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 30A, 26-10AWG
+  pitch: 6.35
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 3.725, right: 3.175, back: 5, front: 7.6}
+  model:
+    rotate: [180, 0, 90]
+    offset: [22.225, 4.9, 0.1]
+
+DB910-6.35-P:
+  datasheet: docs/DB910/DB910-6.35-XXP-C-P.pdf
+  summary: PCB terminal block, 300V 30A, 26-10AWG
+  pitch: 6.35
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 3.725, right: 3.175, back: 5, front: 7.6}
+  model:
+    rotate: [180, 0, 90]
+    offset: [22.225, 4.9, 0.1]
+
+DB910-7.5-P:
+  datasheet: docs/DB910/DB910-7.5-XXP-C-P.pdf
+  summary: PCB terminal block, 300V 30A, 26-10AWG
+  pitch: 7.5
+  poles: [2, 24]
+  hole: 1.7
+  pins:
+    - [0, 0]
+  body: {left: 4.32, right: 4.32, back: 6, front: 5.5}
+  model:
+    rotate: [180, 0, -90]
+    offset: [3.75, 0.0, 0.0]
+
+DB910-7.62-P:
+  datasheet: docs/DB910/DB910-7.62-XXP-C-P.pdf
+  summary: PCB terminal block, 300V 30A, 26-10AWG
+  pitch: 7.62
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 4.36, right: 3.81, back: 5, front: 7.6}
+  model:
+    rotate: [180, 0, 90]
+    offset: [22.225, 4.9, 0.1]
+
+DB910-7.62-S:
+  datasheet: docs/DB910/DB910-7.62-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 30A, 26-10AWG
+  pitch: 7.62
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 4.36, right: 3.81, back: 5, front: 7.6}
+  model:
+    rotate: [180, 0, 90]
+    offset: [22.225, 4.9, 0.1]
+
+DB910-9.52:
+  datasheet: docs/DB910/DB910-9.52-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 30A, 26-10AWG
+  pitch: 9.52
+  poles: [2, 24]
+  hole: 1.7
+  pins:
+    - [0, 0]
+  body: {left: 5.36, right: 4.76, back: 5.1, front: 7.4}
+  model:
+    rotate: [180, 0, -90]
+    offset: [26.4, -4.4, 12.09]
+
+DB910R-6.35:
+  datasheet: docs/DB910/DB910R-6.35-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 30A, 26-10AWG
+  pitch: 6.35
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 3.175, right: 3.725, back: 0.6, front: 21}
+  model:
+    rotate: [90, 90, 0]
+    offset: [-28.575, 0.5, 0.1]
+    offset_per_pole: [6.35, 0.0, 0.0]
+
+DB910R-7.62-S:
+  datasheet: docs/DB910/DB910R-7.62-XXP-C-S.pdf
+  summary: PCB terminal block, 300V 30A, 26-10AWG
+  pitch: 7.62
+  poles: [2, 24]
+  hole: 1.6
+  pins:
+    - [0, 0]
+  body: {left: 3.81, right: 4.36, back: 0.75, front: 21.05}
+  model:
+    rotate: [90, 90, 0]
+    offset: [-29.845, 0.65, 0.1]
+    offset_per_pole: [7.62, 0.0, 0.0]
